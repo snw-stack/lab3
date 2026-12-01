@@ -13,6 +13,7 @@
 | [06-multi-client-chat](06-multi-client-chat/) | 쓰레드로 여러 클라이언트를 처리하는 TCP 채팅 프로그램. |
 | [07-http-cgi-server](07-http-cgi-server/) | TCP 소켓으로 GET·POST를 받고 CGI 프로그램을 실행하는 웹서버. |
 | [08-gtk-gui](08-gtk-gui/) | GTK 창에서 입력값을 받아 버튼과 Enter 키로 인사말을 표시한다. |
+| [09-gtk-file-editor](09-gtk-file-editor/) | GTK로 UTF-8 텍스트 파일을 열고 편집하고 저장한다. |
 
 ## 실행 방법
 
@@ -70,4 +71,10 @@ GTK 4와 PyGObject가 설치된 리눅스 데스크톱에서 실행한다.
 
 ```bash
 python3 08-gtk-gui/hello_gui.py
+```
+
+GTK 4.10 이상과 PyGObject가 설치된 리눅스 데스크톱에서 실행한다.
+
+```bash
+python3 09-gtk-file-editor/file_editor.py
 ```
