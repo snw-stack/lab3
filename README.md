@@ -10,6 +10,7 @@
 | [03-bounded-buffer](03-bounded-buffer/) | 생산자 2개와 소비자 2개가 조건변수로 제한 버퍼를 공유한다. |
 | [04-alternating-threads](04-alternating-threads/) | 메인 쓰레드와 자식 쓰레드가 1초 간격으로 번갈아 메시지를 출력한다. |
 | [05-socket-basics](05-socket-basics/) | TCP 클라이언트가 보낸 메시지를 서버가 그대로 돌려준다. |
+| [06-multi-client-chat](06-multi-client-chat/) | 쓰레드로 여러 클라이언트를 처리하는 TCP 채팅 프로그램. |
 
 ## 실행 방법
 
@@ -41,3 +42,11 @@ gcc -std=c11 -Wall -Wextra 05-socket-basics/tcp_client.c -o /tmp/lab3-tcp-client
 ```bash
 /tmp/lab3-tcp-client 18080 "hello socket"
 ```
+
+```bash
+gcc -std=c11 -Wall -Wextra -pthread 06-multi-client-chat/chat_server.c -o /tmp/lab3-chat-server
+gcc -std=c11 -Wall -Wextra 06-multi-client-chat/chat_client.c -o /tmp/lab3-chat-client
+/tmp/lab3-chat-server 18081
+```
+
+다른 터미널 두 개 이상에서 `/tmp/lab3-chat-client 18081`을 실행한다. 한쪽에서 입력한 줄이 다른 클라이언트에 표시된다.
