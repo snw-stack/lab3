@@ -12,6 +12,7 @@
 | [05-socket-basics](05-socket-basics/) | TCP 클라이언트가 보낸 메시지를 서버가 그대로 돌려준다. |
 | [06-multi-client-chat](06-multi-client-chat/) | 쓰레드로 여러 클라이언트를 처리하는 TCP 채팅 프로그램. |
 | [07-http-cgi-server](07-http-cgi-server/) | TCP 소켓으로 GET·POST를 받고 CGI 프로그램을 실행하는 웹서버. |
+| [08-gtk-gui](08-gtk-gui/) | GTK 창에서 입력값을 받아 버튼과 Enter 키로 인사말을 표시한다. |
 
 ## 실행 방법
 
@@ -63,4 +64,10 @@ gcc -std=c11 -Wall -Wextra 07-http-cgi-server/cgi_echo.c -o /tmp/lab3-cgi-echo
 ```bash
 curl 'http://127.0.0.1:18082/cgi/echo?name=linux'
 curl -d 'name=linux' 'http://127.0.0.1:18082/cgi/echo'
+```
+
+GTK 4와 PyGObject가 설치된 리눅스 데스크톱에서 실행한다.
+
+```bash
+python3 08-gtk-gui/hello_gui.py
 ```
