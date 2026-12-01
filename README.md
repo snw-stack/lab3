@@ -11,6 +11,7 @@
 | [04-alternating-threads](04-alternating-threads/) | 메인 쓰레드와 자식 쓰레드가 1초 간격으로 번갈아 메시지를 출력한다. |
 | [05-socket-basics](05-socket-basics/) | TCP 클라이언트가 보낸 메시지를 서버가 그대로 돌려준다. |
 | [06-multi-client-chat](06-multi-client-chat/) | 쓰레드로 여러 클라이언트를 처리하는 TCP 채팅 프로그램. |
+| [07-http-cgi-server](07-http-cgi-server/) | TCP 소켓으로 GET·POST를 받고 CGI 프로그램을 실행하는 웹서버. |
 
 ## 실행 방법
 
@@ -50,3 +51,16 @@ gcc -std=c11 -Wall -Wextra 06-multi-client-chat/chat_client.c -o /tmp/lab3-chat-
 ```
 
 다른 터미널 두 개 이상에서 `/tmp/lab3-chat-client 18081`을 실행한다. 한쪽에서 입력한 줄이 다른 클라이언트에 표시된다.
+
+```bash
+gcc -std=c11 -Wall -Wextra 07-http-cgi-server/http_server.c -o /tmp/lab3-http-server
+gcc -std=c11 -Wall -Wextra 07-http-cgi-server/cgi_echo.c -o /tmp/lab3-cgi-echo
+/tmp/lab3-http-server 18082 /tmp/lab3-cgi-echo
+```
+
+브라우저에서 `http://127.0.0.1:18082/`에 접속하거나 다른 터미널에서 다음 명령을 실행한다.
+
+```bash
+curl 'http://127.0.0.1:18082/cgi/echo?name=linux'
+curl -d 'name=linux' 'http://127.0.0.1:18082/cgi/echo'
+```
