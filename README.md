@@ -7,12 +7,18 @@
 | 폴더 | 내용 |
 | --- | --- |
 | [02-thread-basics](02-thread-basics/) | `pthread_create`와 `pthread_join`으로 구간 합을 나누어 계산한다. |
+| [03-bounded-buffer](03-bounded-buffer/) | 생산자 2개와 소비자 2개가 조건변수로 제한 버퍼를 공유한다. |
 
 ## 실행 방법
 
-각 실습 폴더에서 컴파일하고 실행한다.
+아래 명령은 저장소 루트에서 실행한다. 실행 파일은 `/tmp`에 만든다.
 
 ```bash
-gcc -std=c11 -Wall -Wextra -pthread thread_basics.c -o thread_basics
-./thread_basics
+gcc -std=c11 -Wall -Wextra -pthread 02-thread-basics/thread_basics.c -o /tmp/lab3-thread-basics
+/tmp/lab3-thread-basics
+```
+
+```bash
+gcc -std=c11 -Wall -Wextra -pthread 03-bounded-buffer/bounded_buffer.c -o /tmp/lab3-bounded-buffer
+/tmp/lab3-bounded-buffer
 ```
