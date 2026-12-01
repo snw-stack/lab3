@@ -9,6 +9,7 @@
 | [02-thread-basics](02-thread-basics/) | `pthread_create`와 `pthread_join`으로 구간 합을 나누어 계산한다. |
 | [03-bounded-buffer](03-bounded-buffer/) | 생산자 2개와 소비자 2개가 조건변수로 제한 버퍼를 공유한다. |
 | [04-alternating-threads](04-alternating-threads/) | 메인 쓰레드와 자식 쓰레드가 1초 간격으로 번갈아 메시지를 출력한다. |
+| [05-socket-basics](05-socket-basics/) | TCP 클라이언트가 보낸 메시지를 서버가 그대로 돌려준다. |
 
 ## 실행 방법
 
@@ -27,4 +28,16 @@ gcc -std=c11 -Wall -Wextra -pthread 03-bounded-buffer/bounded_buffer.c -o /tmp/l
 ```bash
 gcc -std=c11 -Wall -Wextra -pthread 04-alternating-threads/alternating_threads.c -o /tmp/lab3-alternating-threads
 /tmp/lab3-alternating-threads 3
+```
+
+```bash
+gcc -std=c11 -Wall -Wextra 05-socket-basics/tcp_server.c -o /tmp/lab3-tcp-server
+gcc -std=c11 -Wall -Wextra 05-socket-basics/tcp_client.c -o /tmp/lab3-tcp-client
+/tmp/lab3-tcp-server 18080
+```
+
+다른 터미널에서 실행한다.
+
+```bash
+/tmp/lab3-tcp-client 18080 "hello socket"
 ```
